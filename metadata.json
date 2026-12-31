@@ -1,0 +1,6 @@
+{
+  "name": "Daymark",
+  "description": "Minimal unified day tracker for custom goal streaks, habit resets, skincare plans, and 100-day challenges with progress photos, daily journals, heatmaps, milestone badges, benefits timelines, and home screen widgets.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

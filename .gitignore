@@ -1,0 +1,20 @@
+node_modules/
+build/
+dist/
+coverage/
+server.js
+.DS_Store
+*.log
+
+# Environment & secrets (never commit real env files)
+.env
+.env.*
+!.env.example
+
+# Android / Capacitor build artifacts & signing keys
+android/local.properties
+android/.gradle/
+android/app/build/
+android/build/
+*.jks
+*.keystore
