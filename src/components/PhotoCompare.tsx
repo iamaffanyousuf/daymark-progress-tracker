@@ -19,8 +19,8 @@ export const PhotoCompare: React.FC<PhotoCompareProps> = ({photos, photoUrls}) =
 
   const leftPhoto = photos.find((p) => p.id === leftId) || photos[0];
   const rightPhoto = photos.find((p) => p.id === rightId) || photos[photos.length - 1];
-  const leftSrc = photoUrls[leftPhoto.id] || leftPhoto.builtinUrl || '';
-  const rightSrc = photoUrls[rightPhoto.id] || rightPhoto.builtinUrl || '';
+  const leftSrc = photoUrls[leftPhoto.id] || '';
+  const rightSrc = photoUrls[rightPhoto.id] || '';
 
   const updateFromClientX = (clientX: number) => {
     const el = trackRef.current;

@@ -1147,7 +1147,7 @@ export default function App() {
                   {[...data.photos]
                     .sort((a, b) => (a.date < b.date ? 1 : -1))
                     .map((p) => {
-                      const src = photoUrls[p.id] || p.builtinUrl || '';
+                      const src = photoUrls[p.id] || '';
                       const parent = data.goals.find((g) => g.id === p.goalId);
                       return (
                         <button

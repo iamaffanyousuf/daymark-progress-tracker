@@ -569,8 +569,7 @@ export const GoalDetail: React.FC<GoalDetailProps> = ({
 
       {/* Tab 1: Benefits & Timeline */}
       {tab === 'timeline' && (
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          <div className="lg:col-span-2 space-y-6">
+        <div className="max-w-4xl space-y-6">
             {aiError && (
               <p className="text-xs font-medium text-[#B91C1C] dark:text-[#FCA5A5]">{aiError}</p>
             )}
@@ -802,20 +801,6 @@ export const GoalDetail: React.FC<GoalDetailProps> = ({
                 Benefit timelines reflect common self-reported milestones and wellness patterns rather than medical guarantees; individual experiences vary.
               </p>
             )}
-          </div>
-
-          <aside className="space-y-6">
-            {goal.coverImage && (
-              <div className="aspect-[4/3] overflow-hidden rounded-2xl border border-[#E2E6E9] dark:border-[#262E35] bg-[#F1F3F5] dark:bg-[#1E252B]">
-                <img
-                  src={goal.coverImage}
-                  alt={goal.title}
-                  referrerPolicy="no-referrer"
-                  className="w-full h-full object-cover"
-                />
-              </div>
-            )}
-          </aside>
         </div>
       )}
 
@@ -959,7 +944,7 @@ export const GoalDetail: React.FC<GoalDetailProps> = ({
 
               <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 pt-2">
                 {goalPhotos.map((p) => {
-                  const src = photoUrls[p.id] || p.builtinUrl || '';
+                  const src = photoUrls[p.id] || '';
                   return (
                     <figure key={p.id} className="group space-y-1.5">
                       <div className="relative aspect-[4/3] overflow-hidden rounded-xl border border-[#E2E6E9] dark:border-[#262E35] bg-[#F1F3F5] dark:bg-[#1E252B]">

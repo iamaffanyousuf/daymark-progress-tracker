@@ -33,7 +33,6 @@ export const GoalModal: React.FC<GoalModalProps> = ({open, initialGoal, onClose,
   const [accent, setAccent] = useState<AccentKey>('teal');
   const [targetDays, setTargetDays] = useState(30);
   const [startDate, setStartDate] = useState(getTodayKey());
-  const [coverImage, setCoverImage] = useState<string | undefined>(undefined);
   const [routineItems, setRoutineItems] = useState<RoutineItem[]>([]);
   const [benefits, setBenefits] = useState<BenefitMilestone[]>([]);
 
@@ -61,7 +60,6 @@ export const GoalModal: React.FC<GoalModalProps> = ({open, initialGoal, onClose,
       setAccent(initialGoal.accent);
       setTargetDays(initialGoal.targetDays);
       setStartDate(initialGoal.startDate);
-      setCoverImage(initialGoal.coverImage);
       setRoutineItems(initialGoal.routineItems);
       setBenefits(initialGoal.benefits);
       setCustomQuotes(initialGoal.customQuotes);
@@ -74,7 +72,6 @@ export const GoalModal: React.FC<GoalModalProps> = ({open, initialGoal, onClose,
       setAccent('teal');
       setTargetDays(30);
       setStartDate(getTodayKey());
-      setCoverImage(undefined);
       setRoutineItems([]);
       setBenefits([]);
       setCustomQuotes(undefined);
@@ -170,7 +167,6 @@ export const GoalModal: React.FC<GoalModalProps> = ({open, initialGoal, onClose,
           accent,
           targetDays: cleanDays,
           startDate,
-          coverImage,
           routineItems,
           benefits: [...benefits].sort((a, b) => a.day - b.day),
           customQuotes,
@@ -185,7 +181,6 @@ export const GoalModal: React.FC<GoalModalProps> = ({open, initialGoal, onClose,
           accent,
           targetDays: cleanDays,
           startDate,
-          coverImage,
           checkedDates: [],
           routineItems,
           routineLog: {},

@@ -12101,8 +12101,7 @@ var ACCENT_STYLES = {
 		darkHex: "#2DD4BF",
 		textClass: "text-[#0F766E] dark:text-[#2DD4BF]",
 		bgSoftClass: "bg-[#0F766E]/10 dark:bg-[#2DD4BF]/15",
-		bgSolidClass: "bg-[#0F766E] hover:bg-[#0D655E] dark:bg-[#14B8A6] dark:hover:bg-[#0D9488]",
-		ringStroke: "#0F766E"
+		bgSolidClass: "bg-[#0F766E] hover:bg-[#0D655E] dark:bg-[#14B8A6] dark:hover:bg-[#0D9488]"
 	},
 	slate: {
 		label: "Slate Blue",
@@ -12110,8 +12109,7 @@ var ACCENT_STYLES = {
 		darkHex: "#7BA4DB",
 		textClass: "text-[#3B5B8C] dark:text-[#7BA4DB]",
 		bgSoftClass: "bg-[#3B5B8C]/10 dark:bg-[#7BA4DB]/15",
-		bgSolidClass: "bg-[#3B5B8C] hover:bg-[#314C75] dark:bg-[#608CC8] dark:hover:bg-[#4F78B3]",
-		ringStroke: "#3B5B8C"
+		bgSolidClass: "bg-[#3B5B8C] hover:bg-[#314C75] dark:bg-[#608CC8] dark:hover:bg-[#4F78B3]"
 	},
 	amber: {
 		label: "Warm Clay",
@@ -12119,8 +12117,7 @@ var ACCENT_STYLES = {
 		darkHex: "#F59E0B",
 		textClass: "text-[#B45309] dark:text-[#FBBF24]",
 		bgSoftClass: "bg-[#B45309]/10 dark:bg-[#F59E0B]/15",
-		bgSolidClass: "bg-[#B45309] hover:bg-[#92400E] dark:bg-[#D97706] dark:hover:bg-[#B45309]",
-		ringStroke: "#B45309"
+		bgSolidClass: "bg-[#B45309] hover:bg-[#92400E] dark:bg-[#D97706] dark:hover:bg-[#B45309]"
 	},
 	olive: {
 		label: "Olive",
@@ -12128,8 +12125,7 @@ var ACCENT_STYLES = {
 		darkHex: "#A3E635",
 		textClass: "text-[#4D7C0F] dark:text-[#A3E635]",
 		bgSoftClass: "bg-[#4D7C0F]/10 dark:bg-[#A3E635]/15",
-		bgSolidClass: "bg-[#4D7C0F] hover:bg-[#3F6212] dark:bg-[#65A30D] dark:hover:bg-[#4D7C0F]",
-		ringStroke: "#4D7C0F"
+		bgSolidClass: "bg-[#4D7C0F] hover:bg-[#3F6212] dark:bg-[#65A30D] dark:hover:bg-[#4D7C0F]"
 	},
 	plum: {
 		label: "Muted Plum",
@@ -12137,8 +12133,7 @@ var ACCENT_STYLES = {
 		darkHex: "#A78BFA",
 		textClass: "text-[#6D28D9] dark:text-[#C4B5FD]",
 		bgSoftClass: "bg-[#6D28D9]/10 dark:bg-[#A78BFA]/15",
-		bgSolidClass: "bg-[#6D28D9] hover:bg-[#5B21B6] dark:bg-[#8B5CF6] dark:hover:bg-[#7C3AED]",
-		ringStroke: "#6D28D9"
+		bgSolidClass: "bg-[#6D28D9] hover:bg-[#5B21B6] dark:bg-[#8B5CF6] dark:hover:bg-[#7C3AED]"
 	}
 };
 var QUOTES = [
@@ -12952,8 +12947,8 @@ var PhotoCompare = ({ photos, photoUrls }) => {
 	if (photos.length < 2) return null;
 	const leftPhoto = photos.find((p) => p.id === leftId) || photos[0];
 	const rightPhoto = photos.find((p) => p.id === rightId) || photos[photos.length - 1];
-	const leftSrc = photoUrls[leftPhoto.id] || leftPhoto.builtinUrl || "";
-	const rightSrc = photoUrls[rightPhoto.id] || rightPhoto.builtinUrl || "";
+	const leftSrc = photoUrls[leftPhoto.id] || "";
+	const rightSrc = photoUrls[rightPhoto.id] || "";
 	const updateFromClientX = (clientX) => {
 		const el = trackRef.current;
 		if (!el) return;
@@ -13523,221 +13518,207 @@ var GoalDetail = ({ goal, journals, photos, photoUrls, isDark, onBack, onToggleC
 				})
 			}),
 			tab === "timeline" && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-				className: "grid grid-cols-1 lg:grid-cols-3 gap-8",
-				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-					className: "lg:col-span-2 space-y-6",
-					children: [
-						aiError && /* @__PURE__ */ import_jsx_runtime.jsx("p", {
-							className: "text-xs font-medium text-[#B91C1C] dark:text-[#FCA5A5]",
-							children: aiError
-						}),
-						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-							className: "rounded-2xl bg-white dark:bg-[#161B1F] border border-[#E2E6E9] dark:border-[#262E35] p-5 sm:p-6 space-y-3",
-							children: [
-								/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-									className: "flex items-center justify-between gap-2",
-									children: [/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-										className: "text-xs text-[#647077] dark:text-[#8E9AA3]",
-										children: goal.customQuotes && goal.customQuotes.length > 0 ? `Tailored quote · ${(progressCount + quoteIdx) % quotePool.length + 1}/${quotePool.length}` : `Reflection for ${goal.category}`
-									}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-										className: "flex items-center gap-3 shrink-0",
-										children: [/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-											type: "button",
-											onClick: () => handleGenerateAiSection("quotes"),
-											disabled: aiLoading !== "none",
-											className: "inline-flex items-center gap-1 text-xs font-medium text-[#0F766E] dark:text-[#2DD4BF] hover:underline disabled:opacity-50 whitespace-nowrap",
-											children: [aiLoading === "quotes" ? /* @__PURE__ */ import_jsx_runtime.jsx(LoaderCircle, { className: "w-3 h-3 animate-spin" }) : /* @__PURE__ */ import_jsx_runtime.jsx(WandSparkles, { className: "w-3 h-3" }), "New AI quotes"]
-										}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
-											type: "button",
-											onClick: () => setQuoteIdx((n) => n + 1),
-											"aria-label": "Next quote",
-											className: "p-1 text-[#647077] dark:text-[#8E9AA3] hover:text-[#111618] dark:hover:text-[#EEF2F4]",
-											children: /* @__PURE__ */ import_jsx_runtime.jsx(RefreshCw, { className: "w-3.5 h-3.5" })
-										})]
-									})]
-								}),
-								/* @__PURE__ */ import_jsx_runtime.jsxs("blockquote", {
-									className: "text-base font-medium text-[#111618] dark:text-[#EEF2F4] leading-relaxed",
-									children: [
-										"“",
-										featuredQuote.text,
-										"”"
-									]
-								}),
-								/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
+				className: "max-w-4xl space-y-6",
+				children: [
+					aiError && /* @__PURE__ */ import_jsx_runtime.jsx("p", {
+						className: "text-xs font-medium text-[#B91C1C] dark:text-[#FCA5A5]",
+						children: aiError
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "rounded-2xl bg-white dark:bg-[#161B1F] border border-[#E2E6E9] dark:border-[#262E35] p-5 sm:p-6 space-y-3",
+						children: [
+							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "flex items-center justify-between gap-2",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx("p", {
 									className: "text-xs text-[#647077] dark:text-[#8E9AA3]",
-									children: ["— ", featuredQuote.author]
-								})
-							]
-						}),
-						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-							className: "rounded-2xl bg-white dark:bg-[#161B1F] border border-[#E2E6E9] dark:border-[#262E35] p-5 sm:p-6 space-y-2.5",
-							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-								className: "flex items-center justify-between gap-3",
-								children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-									className: "text-xs text-[#647077] dark:text-[#8E9AA3] tabular-nums",
-									children: goal.dailyInsight ? `Daily insight · Day ${goal.dailyInsight.day}` : `Daily insight · Day ${Math.max(1, progressCount)}`
-								}), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-									type: "button",
-									onClick: () => handleGenerateAiSection("daily"),
-									disabled: aiLoading !== "none",
-									className: "inline-flex items-center gap-1.5 text-xs font-medium text-[#0F766E] dark:text-[#2DD4BF] hover:underline disabled:opacity-50 whitespace-nowrap shrink-0",
-									children: [aiLoading === "daily" ? /* @__PURE__ */ import_jsx_runtime.jsx(LoaderCircle, { className: "w-3.5 h-3.5 animate-spin" }) : /* @__PURE__ */ import_jsx_runtime.jsx(WandSparkles, { className: "w-3.5 h-3.5" }), goal.dailyInsight ? "Refresh today" : "Generate today’s note"]
-								})]
-							}), goal.dailyInsight ? /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsx("h3", {
-								className: "text-base font-semibold text-[#111618] dark:text-[#EEF2F4]",
-								children: goal.dailyInsight.headline
-							}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
-								className: "text-sm text-[#647077] dark:text-[#8E9AA3] leading-relaxed",
-								children: goal.dailyInsight.body
-							})] }) : /* @__PURE__ */ import_jsx_runtime.jsxs("p", {
-								className: "text-sm text-[#647077] dark:text-[#8E9AA3] leading-relaxed",
-								children: [
-									"Generate a daily health and mindset reflection tailored to Day ",
-									Math.max(1, progressCount),
-									" of “",
-									goal.title,
-									"”."
-								]
-							})]
-						}),
-						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-							className: "flex flex-wrap items-baseline justify-between gap-4",
-							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("h2", {
-								className: "text-lg font-semibold text-[#111618] dark:text-[#EEF2F4]",
-								children: "Day-by-day benefits"
-							}), /* @__PURE__ */ import_jsx_runtime.jsxs("p", {
-								className: "text-xs text-[#647077] dark:text-[#8E9AA3] mt-0.5 tabular-nums",
-								children: [
-									unlockedBenefits.length,
-									" of ",
-									sortedBenefits.length,
-									" milestones reached",
-									nextBenefit ? ` · Next in ${Math.max(1, nextBenefit.day - progressCount)} ${nextBenefit.day - progressCount === 1 ? "day" : "days"}` : " · Full timeline completed"
-								]
-							})] }), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-								className: "flex items-center gap-4 shrink-0",
-								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-									type: "button",
-									onClick: () => handleGenerateAiSection("benefits"),
-									disabled: aiLoading !== "none",
-									className: "inline-flex items-center gap-1.5 text-xs font-medium text-[#0F766E] dark:text-[#2DD4BF] hover:underline disabled:opacity-50 whitespace-nowrap shrink-0",
-									children: [aiLoading === "benefits" ? /* @__PURE__ */ import_jsx_runtime.jsx(LoaderCircle, { className: "w-3.5 h-3.5 animate-spin" }) : /* @__PURE__ */ import_jsx_runtime.jsx(WandSparkles, { className: "w-3.5 h-3.5" }), aiLoading === "benefits" ? "Generating…" : "AI timeline"]
-								}), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-									type: "button",
-									onClick: () => setShowAddBenefit((v) => !v),
-									className: "inline-flex items-center gap-1 text-xs font-medium text-[#647077] dark:text-[#8E9AA3] hover:text-[#111618] dark:hover:text-[#EEF2F4] whitespace-nowrap shrink-0",
-									children: [/* @__PURE__ */ import_jsx_runtime.jsx(Plus, { className: "w-3.5 h-3.5" }), "Add milestone"]
-								})]
-							})]
-						}),
-						showAddBenefit && /* @__PURE__ */ import_jsx_runtime.jsxs("form", {
-							onSubmit: handleAddBenefitSubmit,
-							className: "p-4 rounded-xl bg-white dark:bg-[#161B1F] border border-[#E2E6E9] dark:border-[#262E35] space-y-3",
-							children: [
-								/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-									className: "grid grid-cols-[80px_1fr] gap-2",
-									children: [/* @__PURE__ */ import_jsx_runtime.jsx("input", {
-										type: "number",
-										min: 1,
-										max: 3650,
-										value: newBenDay,
-										onChange: (e) => setNewBenDay(Number(e.target.value)),
-										className: "rounded-lg border border-[#E2E6E9] dark:border-[#262E35] bg-[#FAFAFA] dark:bg-[#0E1113] px-3 py-2 text-sm font-mono tabular-nums text-[#111618] dark:text-[#EEF2F4]",
-										"aria-label": "Day number"
-									}), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
-										type: "text",
-										value: newBenTitle,
-										onChange: (e) => setNewBenTitle(e.target.value),
-										placeholder: "Benefit milestone headline",
-										className: "rounded-lg border border-[#E2E6E9] dark:border-[#262E35] bg-[#FAFAFA] dark:bg-[#0E1113] px-3 py-2 text-sm text-[#111618] dark:text-[#EEF2F4]"
-									})]
-								}),
-								/* @__PURE__ */ import_jsx_runtime.jsx("input", {
-									type: "text",
-									value: newBenDesc,
-									onChange: (e) => setNewBenDesc(e.target.value),
-									placeholder: "Short description of what changes around this day",
-									className: "w-full rounded-lg border border-[#E2E6E9] dark:border-[#262E35] bg-[#FAFAFA] dark:bg-[#0E1113] px-3 py-2 text-sm text-[#111618] dark:text-[#EEF2F4]"
-								}),
-								/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-									className: "flex justify-end gap-2",
-									children: [/* @__PURE__ */ import_jsx_runtime.jsx("button", {
+									children: goal.customQuotes && goal.customQuotes.length > 0 ? `Tailored quote · ${(progressCount + quoteIdx) % quotePool.length + 1}/${quotePool.length}` : `Reflection for ${goal.category}`
+								}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+									className: "flex items-center gap-3 shrink-0",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 										type: "button",
-										onClick: () => setShowAddBenefit(false),
-										className: "px-3 py-1.5 text-xs text-[#647077] dark:text-[#8E9AA3]",
-										children: "Cancel"
+										onClick: () => handleGenerateAiSection("quotes"),
+										disabled: aiLoading !== "none",
+										className: "inline-flex items-center gap-1 text-xs font-medium text-[#0F766E] dark:text-[#2DD4BF] hover:underline disabled:opacity-50 whitespace-nowrap",
+										children: [aiLoading === "quotes" ? /* @__PURE__ */ import_jsx_runtime.jsx(LoaderCircle, { className: "w-3 h-3 animate-spin" }) : /* @__PURE__ */ import_jsx_runtime.jsx(WandSparkles, { className: "w-3 h-3" }), "New AI quotes"]
 									}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
-										type: "submit",
-										className: "px-4 py-1.5 rounded-lg text-xs font-medium text-white bg-[#0F766E] dark:bg-[#14B8A6]",
-										children: "Save milestone"
+										type: "button",
+										onClick: () => setQuoteIdx((n) => n + 1),
+										"aria-label": "Next quote",
+										className: "p-1 text-[#647077] dark:text-[#8E9AA3] hover:text-[#111618] dark:hover:text-[#EEF2F4]",
+										children: /* @__PURE__ */ import_jsx_runtime.jsx(RefreshCw, { className: "w-3.5 h-3.5" })
 									})]
-								})
-							]
-						}),
-						/* @__PURE__ */ import_jsx_runtime.jsx("ol", {
-							className: "divide-y divide-[#EDF0F2] dark:divide-[#222A30] border-t border-b border-[#EDF0F2] dark:border-[#222A30]",
-							children: sortedBenefits.map((b) => {
-								const achieved = progressCount >= b.day;
-								const remaining = b.day - progressCount;
-								const pctToMilestone = achieved ? 100 : Math.min(99, Math.round(progressCount / Math.max(1, b.day) * 100));
-								return /* @__PURE__ */ import_jsx_runtime.jsxs("li", {
-									className: "py-5 flex gap-4 sm:gap-5 items-start",
-									children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-										className: "w-14 shrink-0 pt-0.5",
-										children: /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-											className: `font-mono text-xs font-semibold tabular-nums ${achieved ? "text-[#0F766E] dark:text-[#2DD4BF]" : "text-[#8E9AA3] dark:text-[#647077]"}`,
-											children: ["Day ", b.day]
-										})
-									}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-										className: "flex-1 min-w-0",
-										children: [
-											/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-												className: "flex items-baseline justify-between gap-3",
-												children: [/* @__PURE__ */ import_jsx_runtime.jsx("h3", {
-													className: `text-sm sm:text-[15px] font-semibold ${achieved ? "text-[#111618] dark:text-[#EEF2F4]" : "text-[#647077] dark:text-[#8E9AA3]"}`,
-													children: b.title
-												}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-													className: `text-xs whitespace-nowrap shrink-0 tabular-nums ${achieved ? "text-[#0F766E] dark:text-[#2DD4BF]" : "text-[#8E9AA3] dark:text-[#647077]"}`,
-													children: achieved ? "Achieved" : `${remaining}d left`
-												})]
-											}),
-											b.description && /* @__PURE__ */ import_jsx_runtime.jsx("p", {
-												className: "mt-1 text-sm text-[#647077] dark:text-[#8E9AA3] leading-relaxed",
-												children: b.description
-											}),
-											!achieved && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-												className: "mt-2.5 h-1 w-full max-w-xs rounded-full bg-[#ECEFF1] dark:bg-[#1E252B] overflow-hidden",
-												children: /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-													className: "h-full rounded-full transition-all duration-300",
-													style: {
-														width: `${pctToMilestone}%`,
-														backgroundColor: accentHex
-													}
-												})
-											})
-										]
-									})]
-								}, b.id);
+								})]
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsxs("blockquote", {
+								className: "text-base font-medium text-[#111618] dark:text-[#EEF2F4] leading-relaxed",
+								children: [
+									"“",
+									featuredQuote.text,
+									"”"
+								]
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
+								className: "text-xs text-[#647077] dark:text-[#8E9AA3]",
+								children: ["— ", featuredQuote.author]
 							})
-						}),
-						goal.category === "Habit Reset" && /* @__PURE__ */ import_jsx_runtime.jsx("p", {
-							className: "text-xs text-[#8E9AA3] dark:text-[#647077] leading-relaxed",
-							children: "Benefit timelines reflect common self-reported milestones and wellness patterns rather than medical guarantees; individual experiences vary."
+						]
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "rounded-2xl bg-white dark:bg-[#161B1F] border border-[#E2E6E9] dark:border-[#262E35] p-5 sm:p-6 space-y-2.5",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "flex items-center justify-between gap-3",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+								className: "text-xs text-[#647077] dark:text-[#8E9AA3] tabular-nums",
+								children: goal.dailyInsight ? `Daily insight · Day ${goal.dailyInsight.day}` : `Daily insight · Day ${Math.max(1, progressCount)}`
+							}), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+								type: "button",
+								onClick: () => handleGenerateAiSection("daily"),
+								disabled: aiLoading !== "none",
+								className: "inline-flex items-center gap-1.5 text-xs font-medium text-[#0F766E] dark:text-[#2DD4BF] hover:underline disabled:opacity-50 whitespace-nowrap shrink-0",
+								children: [aiLoading === "daily" ? /* @__PURE__ */ import_jsx_runtime.jsx(LoaderCircle, { className: "w-3.5 h-3.5 animate-spin" }) : /* @__PURE__ */ import_jsx_runtime.jsx(WandSparkles, { className: "w-3.5 h-3.5" }), goal.dailyInsight ? "Refresh today" : "Generate today’s note"]
+							})]
+						}), goal.dailyInsight ? /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsx("h3", {
+							className: "text-base font-semibold text-[#111618] dark:text-[#EEF2F4]",
+							children: goal.dailyInsight.headline
+						}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
+							className: "text-sm text-[#647077] dark:text-[#8E9AA3] leading-relaxed",
+							children: goal.dailyInsight.body
+						})] }) : /* @__PURE__ */ import_jsx_runtime.jsxs("p", {
+							className: "text-sm text-[#647077] dark:text-[#8E9AA3] leading-relaxed",
+							children: [
+								"Generate a daily health and mindset reflection tailored to Day ",
+								Math.max(1, progressCount),
+								" of “",
+								goal.title,
+								"”."
+							]
+						})]
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "flex flex-wrap items-baseline justify-between gap-4",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("h2", {
+							className: "text-lg font-semibold text-[#111618] dark:text-[#EEF2F4]",
+							children: "Day-by-day benefits"
+						}), /* @__PURE__ */ import_jsx_runtime.jsxs("p", {
+							className: "text-xs text-[#647077] dark:text-[#8E9AA3] mt-0.5 tabular-nums",
+							children: [
+								unlockedBenefits.length,
+								" of ",
+								sortedBenefits.length,
+								" milestones reached",
+								nextBenefit ? ` · Next in ${Math.max(1, nextBenefit.day - progressCount)} ${nextBenefit.day - progressCount === 1 ? "day" : "days"}` : " · Full timeline completed"
+							]
+						})] }), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "flex items-center gap-4 shrink-0",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+								type: "button",
+								onClick: () => handleGenerateAiSection("benefits"),
+								disabled: aiLoading !== "none",
+								className: "inline-flex items-center gap-1.5 text-xs font-medium text-[#0F766E] dark:text-[#2DD4BF] hover:underline disabled:opacity-50 whitespace-nowrap shrink-0",
+								children: [aiLoading === "benefits" ? /* @__PURE__ */ import_jsx_runtime.jsx(LoaderCircle, { className: "w-3.5 h-3.5 animate-spin" }) : /* @__PURE__ */ import_jsx_runtime.jsx(WandSparkles, { className: "w-3.5 h-3.5" }), aiLoading === "benefits" ? "Generating…" : "AI timeline"]
+							}), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+								type: "button",
+								onClick: () => setShowAddBenefit((v) => !v),
+								className: "inline-flex items-center gap-1 text-xs font-medium text-[#647077] dark:text-[#8E9AA3] hover:text-[#111618] dark:hover:text-[#EEF2F4] whitespace-nowrap shrink-0",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx(Plus, { className: "w-3.5 h-3.5" }), "Add milestone"]
+							})]
+						})]
+					}),
+					showAddBenefit && /* @__PURE__ */ import_jsx_runtime.jsxs("form", {
+						onSubmit: handleAddBenefitSubmit,
+						className: "p-4 rounded-xl bg-white dark:bg-[#161B1F] border border-[#E2E6E9] dark:border-[#262E35] space-y-3",
+						children: [
+							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "grid grid-cols-[80px_1fr] gap-2",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx("input", {
+									type: "number",
+									min: 1,
+									max: 3650,
+									value: newBenDay,
+									onChange: (e) => setNewBenDay(Number(e.target.value)),
+									className: "rounded-lg border border-[#E2E6E9] dark:border-[#262E35] bg-[#FAFAFA] dark:bg-[#0E1113] px-3 py-2 text-sm font-mono tabular-nums text-[#111618] dark:text-[#EEF2F4]",
+									"aria-label": "Day number"
+								}), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
+									type: "text",
+									value: newBenTitle,
+									onChange: (e) => setNewBenTitle(e.target.value),
+									placeholder: "Benefit milestone headline",
+									className: "rounded-lg border border-[#E2E6E9] dark:border-[#262E35] bg-[#FAFAFA] dark:bg-[#0E1113] px-3 py-2 text-sm text-[#111618] dark:text-[#EEF2F4]"
+								})]
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsx("input", {
+								type: "text",
+								value: newBenDesc,
+								onChange: (e) => setNewBenDesc(e.target.value),
+								placeholder: "Short description of what changes around this day",
+								className: "w-full rounded-lg border border-[#E2E6E9] dark:border-[#262E35] bg-[#FAFAFA] dark:bg-[#0E1113] px-3 py-2 text-sm text-[#111618] dark:text-[#EEF2F4]"
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "flex justify-end gap-2",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx("button", {
+									type: "button",
+									onClick: () => setShowAddBenefit(false),
+									className: "px-3 py-1.5 text-xs text-[#647077] dark:text-[#8E9AA3]",
+									children: "Cancel"
+								}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+									type: "submit",
+									className: "px-4 py-1.5 rounded-lg text-xs font-medium text-white bg-[#0F766E] dark:bg-[#14B8A6]",
+									children: "Save milestone"
+								})]
+							})
+						]
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("ol", {
+						className: "divide-y divide-[#EDF0F2] dark:divide-[#222A30] border-t border-b border-[#EDF0F2] dark:border-[#222A30]",
+						children: sortedBenefits.map((b) => {
+							const achieved = progressCount >= b.day;
+							const remaining = b.day - progressCount;
+							const pctToMilestone = achieved ? 100 : Math.min(99, Math.round(progressCount / Math.max(1, b.day) * 100));
+							return /* @__PURE__ */ import_jsx_runtime.jsxs("li", {
+								className: "py-5 flex gap-4 sm:gap-5 items-start",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+									className: "w-14 shrink-0 pt-0.5",
+									children: /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+										className: `font-mono text-xs font-semibold tabular-nums ${achieved ? "text-[#0F766E] dark:text-[#2DD4BF]" : "text-[#8E9AA3] dark:text-[#647077]"}`,
+										children: ["Day ", b.day]
+									})
+								}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+									className: "flex-1 min-w-0",
+									children: [
+										/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+											className: "flex items-baseline justify-between gap-3",
+											children: [/* @__PURE__ */ import_jsx_runtime.jsx("h3", {
+												className: `text-sm sm:text-[15px] font-semibold ${achieved ? "text-[#111618] dark:text-[#EEF2F4]" : "text-[#647077] dark:text-[#8E9AA3]"}`,
+												children: b.title
+											}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+												className: `text-xs whitespace-nowrap shrink-0 tabular-nums ${achieved ? "text-[#0F766E] dark:text-[#2DD4BF]" : "text-[#8E9AA3] dark:text-[#647077]"}`,
+												children: achieved ? "Achieved" : `${remaining}d left`
+											})]
+										}),
+										b.description && /* @__PURE__ */ import_jsx_runtime.jsx("p", {
+											className: "mt-1 text-sm text-[#647077] dark:text-[#8E9AA3] leading-relaxed",
+											children: b.description
+										}),
+										!achieved && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+											className: "mt-2.5 h-1 w-full max-w-xs rounded-full bg-[#ECEFF1] dark:bg-[#1E252B] overflow-hidden",
+											children: /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+												className: "h-full rounded-full transition-all duration-300",
+												style: {
+													width: `${pctToMilestone}%`,
+													backgroundColor: accentHex
+												}
+											})
+										})
+									]
+								})]
+							}, b.id);
 						})
-					]
-				}), /* @__PURE__ */ import_jsx_runtime.jsx("aside", {
-					className: "space-y-6",
-					children: goal.coverImage && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-						className: "aspect-[4/3] overflow-hidden rounded-2xl border border-[#E2E6E9] dark:border-[#262E35] bg-[#F1F3F5] dark:bg-[#1E252B]",
-						children: /* @__PURE__ */ import_jsx_runtime.jsx("img", {
-							src: goal.coverImage,
-							alt: goal.title,
-							referrerPolicy: "no-referrer",
-							className: "w-full h-full object-cover"
-						})
+					}),
+					goal.category === "Habit Reset" && /* @__PURE__ */ import_jsx_runtime.jsx("p", {
+						className: "text-xs text-[#8E9AA3] dark:text-[#647077] leading-relaxed",
+						children: "Benefit timelines reflect common self-reported milestones and wellness patterns rather than medical guarantees; individual experiences vary."
 					})
-				})]
+				]
 			}),
 			tab === "journal" && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 				className: "space-y-10",
@@ -13863,7 +13844,7 @@ var GoalDetail = ({ goal, journals, photos, photoUrls, isDark, onBack, onToggleC
 							/* @__PURE__ */ import_jsx_runtime.jsx("div", {
 								className: "grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 pt-2",
 								children: goalPhotos.map((p) => {
-									const src = photoUrls[p.id] || p.builtinUrl || "";
+									const src = photoUrls[p.id] || "";
 									return /* @__PURE__ */ import_jsx_runtime.jsxs("figure", {
 										className: "group space-y-1.5",
 										children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
@@ -14097,7 +14078,6 @@ var GoalModal = ({ open, initialGoal, onClose, onSave }) => {
 	const [accent, setAccent] = import_react.useState("teal");
 	const [targetDays, setTargetDays] = import_react.useState(30);
 	const [startDate, setStartDate] = import_react.useState(getTodayKey());
-	const [coverImage, setCoverImage] = import_react.useState(void 0);
 	const [routineItems, setRoutineItems] = import_react.useState([]);
 	const [benefits, setBenefits] = import_react.useState([]);
 	const [newRoutine, setNewRoutine] = import_react.useState("");
@@ -14123,7 +14103,6 @@ var GoalModal = ({ open, initialGoal, onClose, onSave }) => {
 			setAccent(initialGoal.accent);
 			setTargetDays(initialGoal.targetDays);
 			setStartDate(initialGoal.startDate);
-			setCoverImage(initialGoal.coverImage);
 			setRoutineItems(initialGoal.routineItems);
 			setBenefits(initialGoal.benefits);
 			setCustomQuotes(initialGoal.customQuotes);
@@ -14136,7 +14115,6 @@ var GoalModal = ({ open, initialGoal, onClose, onSave }) => {
 			setAccent("teal");
 			setTargetDays(30);
 			setStartDate(getTodayKey());
-			setCoverImage(void 0);
 			setRoutineItems([]);
 			setBenefits([]);
 			setCustomQuotes(void 0);
@@ -14221,7 +14199,6 @@ var GoalModal = ({ open, initialGoal, onClose, onSave }) => {
 			accent,
 			targetDays: cleanDays,
 			startDate,
-			coverImage,
 			routineItems,
 			benefits: [...benefits].sort((a, b) => a.day - b.day),
 			customQuotes,
@@ -14235,7 +14212,6 @@ var GoalModal = ({ open, initialGoal, onClose, onSave }) => {
 			accent,
 			targetDays: cleanDays,
 			startDate,
-			coverImage,
 			checkedDates: [],
 			routineItems,
 			routineLog: {},
@@ -17081,7 +17057,7 @@ function App() {
 							}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 								className: "grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4",
 								children: [...data.photos].sort((a, b) => a.date < b.date ? 1 : -1).map((p) => {
-									const src = photoUrls[p.id] || p.builtinUrl || "";
+									const src = photoUrls[p.id] || "";
 									const parent = data.goals.find((g) => g.id === p.goalId);
 									return /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 										type: "button",

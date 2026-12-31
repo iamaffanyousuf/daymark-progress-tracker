@@ -19,7 +19,6 @@ export const ACCENT_STYLES: Record<
     textClass: string;
     bgSoftClass: string;
     bgSolidClass: string;
-    ringStroke: string;
   }
 > = {
   teal: {
@@ -29,7 +28,6 @@ export const ACCENT_STYLES: Record<
     textClass: 'text-[#0F766E] dark:text-[#2DD4BF]',
     bgSoftClass: 'bg-[#0F766E]/10 dark:bg-[#2DD4BF]/15',
     bgSolidClass: 'bg-[#0F766E] hover:bg-[#0D655E] dark:bg-[#14B8A6] dark:hover:bg-[#0D9488]',
-    ringStroke: '#0F766E',
   },
   slate: {
     label: 'Slate Blue',
@@ -38,7 +36,6 @@ export const ACCENT_STYLES: Record<
     textClass: 'text-[#3B5B8C] dark:text-[#7BA4DB]',
     bgSoftClass: 'bg-[#3B5B8C]/10 dark:bg-[#7BA4DB]/15',
     bgSolidClass: 'bg-[#3B5B8C] hover:bg-[#314C75] dark:bg-[#608CC8] dark:hover:bg-[#4F78B3]',
-    ringStroke: '#3B5B8C',
   },
   amber: {
     label: 'Warm Clay',
@@ -47,7 +44,6 @@ export const ACCENT_STYLES: Record<
     textClass: 'text-[#B45309] dark:text-[#FBBF24]',
     bgSoftClass: 'bg-[#B45309]/10 dark:bg-[#F59E0B]/15',
     bgSolidClass: 'bg-[#B45309] hover:bg-[#92400E] dark:bg-[#D97706] dark:hover:bg-[#B45309]',
-    ringStroke: '#B45309',
   },
   olive: {
     label: 'Olive',
@@ -56,7 +52,6 @@ export const ACCENT_STYLES: Record<
     textClass: 'text-[#4D7C0F] dark:text-[#A3E635]',
     bgSoftClass: 'bg-[#4D7C0F]/10 dark:bg-[#A3E635]/15',
     bgSolidClass: 'bg-[#4D7C0F] hover:bg-[#3F6212] dark:bg-[#65A30D] dark:hover:bg-[#4D7C0F]',
-    ringStroke: '#4D7C0F',
   },
   plum: {
     label: 'Muted Plum',
@@ -65,7 +60,6 @@ export const ACCENT_STYLES: Record<
     textClass: 'text-[#6D28D9] dark:text-[#C4B5FD]',
     bgSoftClass: 'bg-[#6D28D9]/10 dark:bg-[#A78BFA]/15',
     bgSolidClass: 'bg-[#6D28D9] hover:bg-[#5B21B6] dark:bg-[#8B5CF6] dark:hover:bg-[#7C3AED]',
-    ringStroke: '#6D28D9',
   },
 };
 

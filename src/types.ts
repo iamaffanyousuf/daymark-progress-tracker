@@ -64,7 +64,6 @@ export interface ProgressPhotoMeta {
   date: string; // YYYY-MM-DD
   caption: string;
   dayNumber: number;
-  builtinUrl?: string;
 }
 
 export interface GoalQuote {
@@ -88,7 +87,6 @@ export interface Goal {
   accent: AccentKey;
   targetDays: number;
   startDate: string; // YYYY-MM-DD (current streak start for abstain, goal start for build)
-  coverImage?: string;
   checkedDates: string[]; // YYYY-MM-DD sorted unique
   routineItems: RoutineItem[];
   routineLog: Record<string, string[]>; // date -> completed routine item ids
